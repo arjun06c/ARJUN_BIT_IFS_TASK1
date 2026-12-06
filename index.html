@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Result System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="header">
+
+            <div class="logo">A</div>
+
+            <div>
+                <h1>Student Result System</h1>
+                <p>Performance Evaluation</p>
+            </div>
+
+        </header>
+
+
+        <main class="main">
+
+            <section class="form-card">
+
+                <div class="heading">
+                    <h2>Student Information</h2>
+                    <p>Enter student details below</p>
+                </div>
+
+
+                <form id="form" onsubmit="calculateResult(event)">
+
+                    <div class="form-group">
+
+                        <label for="name">Student Name</label>
+
+                        <input type="text" id="name" placeholder="Enter student name" required>
+
+                    </div>
+
+
+                    <h3 class="subject-heading">Subject Marks</h3>
+
+
+                    <div class="subject-grid">
+
+                        <div class="form-group">
+                            <label for="subject1">Tamil</label>
+                            <input type="number" id="subject1" placeholder="0 - 100" min="0" max="100" step="1" required >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="subject2">English</label>
+                            <input type="number" id="subject2" placeholder="0 - 100" min="0" max="100" step="1" required >
+
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="subject3">Maths</label>
+                             <input type="number" id="subject3" placeholder="0 - 100" min="0" max="100" step="1" required >
+
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="subject4">Physics</label>
+                            <input type="number" id="subject4" placeholder="0 - 100" min="0" max="100" step="1" required >
+
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="subject5">Chemistry</label>
+                            <input type="number" id="subject5" placeholder="0 - 100" min="0" max="100" step="1" required >
+                        </div>
+
+                    </div>
+
+
+                    <div class="button-group">
+
+                        <button type="submit" class="btn">Calculate Result</button>
+
+                        <button type="reset" class="reset-btn" onclick="resetResult()" >Reset</button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <section class="result-card">
+
+                <div class="result-heading">
+
+                    <div class="result-icon">📊</div>
+
+                    <h2>Student Result</h2>
+
+                    <p>Student performance summary</p>
+
+                </div>
+
+
+                <div id="result-content">
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">📝</div>
+
+                        <h3>No Result Yet</h3>
+
+                        <p>
+                            Enter student details to view the result.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <footer>
+            <p>Student Result System | Built by Arjun</p>
+        </footer>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
