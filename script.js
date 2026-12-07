@@ -1,4 +1,79 @@
 
+class Student {
+
+    constructor(name, tamil, english, maths, physics, chemistry) {
+        this.name = name;
+        this.tamil = tamil;
+        this.english = english;
+        this.maths = maths;
+        this.physics = physics;
+        this.chemistry = chemistry;
+    }
+}
+
+class Result {
+
+    constructor(student) {
+        this.student = student;
+    }
+
+    getTotal() {
+        return this.student.tamil + this.student.english +
+               this.student.maths + this.student.physics +
+               this.student.chemistry;
+    }
+
+    getPercentage() {
+        return this.getTotal() / 5;
+    }
+
+    getStatus() {
+
+        if (
+            this.student.tamil >= 35 &&
+            this.student.english >= 35 &&
+            this.student.maths >= 35 &&
+            this.student.physics >= 35 &&
+            this.student.chemistry >= 35
+        ) {
+            return "PASS";
+        }
+
+        return "FAIL";
+    }
+
+    getGrade() {
+
+        let percentage = this.getPercentage();
+
+        if (this.getStatus() === "FAIL") {
+            return "F";
+        } else if (percentage >= 90) {
+            return "A+";
+        } else if (percentage >= 80) {
+            return "A";
+        } else if (percentage >= 70) {
+            return "B";
+        } else if (percentage >= 60) {
+            return "C";
+        } else if (percentage >= 50) {
+            return "D";
+        } else {
+            return "E";
+        }
+    }
+
+    display() {
+
+        document.getElementById("result").innerHTML =
+            "<h3>Student Name: " + this.student.name + "</h3>" +
+            "<p>Total Marks: " + this.getTotal() + " / 500</p>" +
+            "<p>Percentage: " + this.getPercentage().toFixed(2) + "%</p>" +
+            "<p>Grade: " + this.getGrade() + "</p>" +
+            "<p>Result: " + this.getStatus() + "</p>";
+    }
+}
+
 function calculateResult(event) {
 
     event.preventDefault();
@@ -11,48 +86,11 @@ function calculateResult(event) {
     let physics = Number(document.getElementById("physics").value);
     let chemistry = Number(document.getElementById("chemistry").value);
 
-    let total = tamil + english + maths + physics + chemistry;
+    let student = new Student(name, tamil, english, maths, physics, chemistry);
 
-    let percentage = total / 5;
+    let result = new Result(student);
 
-    let result;
-
-    if (
-        tamil >= 35 &&
-        english >= 35 &&
-        maths >= 35 &&
-        physics >= 35 &&
-        chemistry >= 35
-    ) {
-        result = "PASS";
-    } else {
-        result = "FAIL";
-    }
-
-    let grade;
-
-    if (result === "FAIL") {
-        grade = "F";
-    } else if (percentage >= 90) {
-        grade = "A+";
-    } else if (percentage >= 80) {
-        grade = "A";
-    } else if (percentage >= 70) {
-        grade = "B";
-    } else if (percentage >= 60) {
-        grade = "C";
-    } else if (percentage >= 50) {
-        grade = "D";
-    } else {
-        grade = "E";
-    }
-
-    document.getElementById("result").innerHTML =
-        "<h3>Student Name: " + name + "</h3>" +
-        "<p>Total Marks: " + total + " / 500</p>" +
-        "<p>Percentage: " + percentage.toFixed(2) + "%</p>" +
-        "<p>Grade: " + grade + "</p>" +
-        "<p>Result: " + result + "</p>";
+    result.display();
 }
 
 function resetResult() {
